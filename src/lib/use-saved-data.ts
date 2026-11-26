@@ -1,21 +1,16 @@
-import { useEffect, useState } from "react";
-import { emergencyContacts, medicalProfile, type Contact } from "./sample-data";
+// Simple hooks used by the Medical Profile and Contacts pages.
+// They read and edit the currently selected patient in the patient store.
+import type { Contact } from "./sample-data";
+import { getActive, resetActive, updateActive, usePatientStore, type MedicalProfile } from "./patient-store";
 
-// Saves data in this browser (localStorage), so edits stay after a refresh.
-// It starts with the sample data, then loads saved data once the page is open.
-function useSaved<T>(key: string, fallback: T) {
-  const [value, setValue] = useState<T>(fallback);
-  useEffect(() => {
-    const raw = localStorage.getItem(key);
-    if (raw) {
-      try { setValue(JSON.parse(raw) as T); } catch { /* ignore broken data */ }
-    }
-  }, [key]);
-  const save = (next: T) => { setValue(next); localStorage.setItem(key, JSON.stringify(next)); };
-  const reset = () => { setValue(fallback); localStorage.removeItem(key); };
-  return [value, save, reset] as const;
+export type { MedicalProfile };
+
+export function useMedicalProfile() {
+  const { id: _id, contacts: _c, ...profile } = getActive(usePatientStore());
+  return [profile as MedicalProfile, (next: MedicalProfile) => updateActive(next), () => resetActive("profile")] as const;
 }
 
-export type MedicalProfile = typeof medicalProfile;
-export const useMedicalProfile = () => useSaved<MedicalProfile>("lifelink-medical", medicalProfile);
-export const useContacts = () => useSaved<Contact[]>("lifelink-contacts", emergencyContacts);
+export function useContacts() {
+  const p = getActive(usePatientStore());
+  return [p.contacts, (next: Contact[]) => updateActive({ contacts: next }), () => resetActive("contacts")] as const;
+}

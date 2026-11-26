@@ -11,9 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as LocationRouteImport } from './routes/location'
 import { Route as MedicalRouteImport } from './routes/medical'
 import { Route as NearbyRouteImport } from './routes/nearby'
+import { Route as PatientRouteImport } from './routes/patient'
+import { Route as RescuerRouteImport } from './routes/rescuer'
+import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SosRouteImport } from './routes/sos'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const ContactsRoute = ContactsRouteImport.update({
   id: '/contacts',
   path: '/contacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationRoute = LocationRouteImport.update({
@@ -41,6 +50,21 @@ const NearbyRoute = NearbyRouteImport.update({
   path: '/nearby',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PatientRoute = PatientRouteImport.update({
+  id: '/patient',
+  path: '/patient',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RescuerRoute = RescuerRouteImport.update({
+  id: '/rescuer',
+  path: '/rescuer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanRoute = ScanRouteImport.update({
+  id: '/scan',
+  path: '/scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SosRoute = SosRouteImport.update({
   id: '/sos',
   path: '/sos',
@@ -50,49 +74,89 @@ const SosRoute = SosRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/dashboard': typeof DashboardRoute
   '/location': typeof LocationRoute
   '/medical': typeof MedicalRoute
   '/nearby': typeof NearbyRoute
+  '/patient': typeof PatientRoute
+  '/rescuer': typeof RescuerRoute
+  '/scan': typeof ScanRoute
   '/sos': typeof SosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/dashboard': typeof DashboardRoute
   '/location': typeof LocationRoute
   '/medical': typeof MedicalRoute
   '/nearby': typeof NearbyRoute
+  '/patient': typeof PatientRoute
+  '/rescuer': typeof RescuerRoute
+  '/scan': typeof ScanRoute
   '/sos': typeof SosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/dashboard': typeof DashboardRoute
   '/location': typeof LocationRoute
   '/medical': typeof MedicalRoute
   '/nearby': typeof NearbyRoute
+  '/patient': typeof PatientRoute
+  '/rescuer': typeof RescuerRoute
+  '/scan': typeof ScanRoute
   '/sos': typeof SosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contacts' | '/location' | '/medical' | '/nearby' | '/sos'
+  fullPaths:
+    | '/'
+    | '/contacts'
+    | '/dashboard'
+    | '/location'
+    | '/medical'
+    | '/nearby'
+    | '/patient'
+    | '/rescuer'
+    | '/scan'
+    | '/sos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contacts' | '/location' | '/medical' | '/nearby' | '/sos'
+  to:
+    | '/'
+    | '/contacts'
+    | '/dashboard'
+    | '/location'
+    | '/medical'
+    | '/nearby'
+    | '/patient'
+    | '/rescuer'
+    | '/scan'
+    | '/sos'
   id:
     | '__root__'
     | '/'
     | '/contacts'
+    | '/dashboard'
     | '/location'
     | '/medical'
     | '/nearby'
+    | '/patient'
+    | '/rescuer'
+    | '/scan'
     | '/sos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactsRoute: typeof ContactsRoute
+  DashboardRoute: typeof DashboardRoute
   LocationRoute: typeof LocationRoute
   MedicalRoute: typeof MedicalRoute
   NearbyRoute: typeof NearbyRoute
+  PatientRoute: typeof PatientRoute
+  RescuerRoute: typeof RescuerRoute
+  ScanRoute: typeof ScanRoute
   SosRoute: typeof SosRoute
 }
 
@@ -110,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/contacts'
       fullPath: '/contacts'
       preLoaderRoute: typeof ContactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/location': {
@@ -133,6 +204,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NearbyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/patient': {
+      id: '/patient'
+      path: '/patient'
+      fullPath: '/patient'
+      preLoaderRoute: typeof PatientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rescuer': {
+      id: '/rescuer'
+      path: '/rescuer'
+      fullPath: '/rescuer'
+      preLoaderRoute: typeof RescuerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan': {
+      id: '/scan'
+      path: '/scan'
+      fullPath: '/scan'
+      preLoaderRoute: typeof ScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sos': {
       id: '/sos'
       path: '/sos'
@@ -146,9 +238,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactsRoute: ContactsRoute,
+  DashboardRoute: DashboardRoute,
   LocationRoute: LocationRoute,
   MedicalRoute: MedicalRoute,
   NearbyRoute: NearbyRoute,
+  PatientRoute: PatientRoute,
+  RescuerRoute: RescuerRoute,
+  ScanRoute: ScanRoute,
   SosRoute: SosRoute,
 }
 export const routeTree = rootRouteImport

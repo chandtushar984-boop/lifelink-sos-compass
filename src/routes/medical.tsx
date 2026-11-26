@@ -77,6 +77,10 @@ function EditForm({ profile, onSave, onCancel }: { profile: MedicalProfile; onSa
           </label>
         ))}
         {field("Insurance", "insurance")}
+        <label className="block text-sm font-medium sm:col-span-2">
+          Additional emergency information
+          <textarea rows={3} className={inputClass} value={p.notes} onChange={(e) => setP({ ...p, notes: e.target.value })} />
+        </label>
         <label className="flex items-center gap-2 text-sm font-medium">
           <input type="checkbox" checked={p.organDonor} onChange={(e) => setP({ ...p, organDonor: e.target.checked })} /> Organ donor
         </label>
@@ -135,6 +139,7 @@ function MedicalPage() {
                 <h3 className="flex items-center gap-2 font-semibold"><Shield className="h-5 w-5 text-primary" /> Other</h3>
                 <p className="mt-3 text-sm">Organ donor: <b>{p.organDonor ? "Yes" : "No"}</b></p>
                 <p className="mt-1 text-sm text-muted-foreground">{p.insurance}</p>
+                {p.notes && <p className="mt-3 text-sm">{p.notes}</p>}
               </div>
             </div>
           </div>

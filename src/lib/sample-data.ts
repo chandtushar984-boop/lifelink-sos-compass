@@ -38,6 +38,7 @@ export const medicalProfile = {
   medications: ["Salbutamol inhaler (as needed)"],
   organDonor: true,
   insurance: "HealthSecure Student Plan · #HS-20481",
+  notes: "Carries an inhaler in his backpack. Speaks Hindi and English.",
 };
 
 export type Contact = { name: string; relation: string; phone: string; primary?: boolean };
