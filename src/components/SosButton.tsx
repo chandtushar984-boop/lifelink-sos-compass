@@ -1,6 +1,7 @@
 import { CheckCircle2, Loader2, MapPin, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { emergencyContacts, sampleLocation } from "@/lib/sample-data";
+import { sampleLocation } from "@/lib/sample-data";
+import { useContacts } from "@/lib/use-saved-data";
 
 // Demo SOS button. Flow: idle -> countdown (3s, can cancel) -> sending -> sent.
 // Nothing real is sent — it only shows a confirmation on screen.
@@ -9,6 +10,7 @@ type Stage = "idle" | "countdown" | "sending" | "sent";
 export function SosButton({ size = "lg" }: { size?: "md" | "lg" }) {
   const [stage, setStage] = useState<Stage>("idle");
   const [count, setCount] = useState(3);
+  const [emergencyContacts] = useContacts();
 
   useEffect(() => {
     if (stage === "countdown") {
