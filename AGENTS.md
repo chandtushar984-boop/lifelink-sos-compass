@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- AI handoff summaries use `@lovable.dev/ai-gateway` (`generateResponse`, openai/gpt-6-astra) inside `src/lib/handoff.functions.ts`; the client sends the profile because patient records live only in the browser.

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertTriangle, ArrowLeft, Droplet, FileText, Phone, Pill, RotateCcw, Stethoscope, User } from "lucide-react";
 import { useEffect, useState } from "react";
+import { HandoffSummary } from "@/components/HandoffSummary";
 import { findPatient, type Patient } from "@/lib/patient-store";
 
 export const Route = createFileRoute("/patient")({
@@ -97,6 +98,7 @@ function PatientPage() {
               ))}
             </ul>
           </div>
+          <HandoffSummary patient={p} />
         </div>
         <p className="mt-4 text-center text-xs text-navy-foreground/60">Educational prototype · demo records stored on this device only.</p>
       </div>
