@@ -23,7 +23,7 @@ export function SiteHeader() {
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-emergency text-emergency-foreground">
             <HeartPulse className="h-5 w-5" />
           </span>
-          Life Link
+          <span className="tracking-wide">LIFE <span className="text-emergency">LINK</span></span>
         </Link>
         <nav className="hidden items-center gap-0.5 lg:flex">
           {navLinks.map((l) => (
