@@ -197,3 +197,15 @@
   100% { top: 4%; }
 }
 @utility animate-scan-line { animation: scan-line 2.4s ease-in-out infinite; }
+
+:root {
+  --google-background: oklch(0.187 0.002 286);
+  --google-border: oklch(0.651 0.005 135);
+  --google-foreground: oklch(0.915 0.004 107);
+}
+.google-auth {
+  background: var(--google-background);
+  border-color: var(--google-border);
+  color: var(--google-foreground);
+}
+.google-auth:hover { background: var(--google-background); opacity: 0.9; color: var(--google-foreground); }

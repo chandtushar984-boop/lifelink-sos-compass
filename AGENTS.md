@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - AI handoff summaries use `@lovable.dev/ai-gateway` (`generateResponse`, openai/gpt-6-astra) inside `src/lib/handoff.functions.ts`; the client sends the profile because patient records live only in the browser.
+- Login uses Cloud Auth without application profile tables; AuthProvider owns the single session listener, and existing patient storage stays independent of account identity to preserve device-only records.

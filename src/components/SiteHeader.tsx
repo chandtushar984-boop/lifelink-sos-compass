@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { HeartPulse, Menu, ScanLine, X } from "lucide-react";
 import { useState } from "react";
+import { AccountControl } from "./AccountControl";
+import { Button } from "./ui/button";
 
 // The list of pages shown in the navigation bar.
 const navLinks = [
@@ -37,6 +39,7 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
+          <AccountControl />
           <Link to="/scan" className="ml-2 flex items-center gap-1.5 rounded-full bg-emergency px-4 py-2 text-sm font-semibold text-emergency-foreground transition hover:opacity-90">
             <ScanLine className="h-4 w-4" /> Scan Medical QR
           </Link>
@@ -45,9 +48,9 @@ export function SiteHeader() {
           <Link to="/scan" aria-label="Scan Medical QR" className="flex items-center gap-1.5 rounded-full bg-emergency px-3 py-1.5 text-xs font-semibold text-emergency-foreground">
             <ScanLine className="h-4 w-4" /> Scan QR
           </Link>
-          <button onClick={() => setOpen(!open)} aria-label="Toggle menu">
+          <Button variant="ghost" size="icon" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
             {open ? <X /> : <Menu />}
-          </button>
+          </Button>
         </div>
       </div>
       {open && (
@@ -57,6 +60,7 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
+          <AccountControl />
         </nav>
       )}
     </header>
